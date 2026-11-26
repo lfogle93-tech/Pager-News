@@ -49,7 +49,7 @@ if __name__=="__main__":
         # Credit: Lee Fogle
         # Date created: November 2026
         # Notes: This code was developed around a cheap MMDVM pi star hotspot commonly used for DMR, P25, DAPNET etc.
-        #          To run this, you must have DAPNET inactive on the pi star. Running this with DAPNET active may not function 
-        #           properly and/or may spam other DAPNET users.
+        #        To run this, you must have DAPNET inactive on the pi star. Running this with DAPNET active may not function 
+        #        properly and/or may spam other DAPNET users.
 
         
