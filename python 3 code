@@ -1,0 +1,55 @@
+#!usr/bin/env python3
+import socket
+import urllib.request
+import xml.etree.ElementTree as ET
+
+# Configuration
+PI_STAR_IP = "127.0.0.1"
+PORT = 7642
+RIC = "1234567" # Put your own RIC here
+
+#RSS feed url list. Remove the "#" on the feed you want paged to your pager. Only one url at a time!
+#RSS_URL = "https://feeds.nbcnews.com/nbc/public/news" # Put your own feed url here
+#RSS_URL = " your preferred feed here"
+#RSS_URL = " your preferred feed here"
+
+def fetch_latest_news():
+    try:
+        req = urllib.request.Request(RSS_URL, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req) as response:
+            xml_data = response.read()
+         root = ET.fromstring(xml_data)
+         # Grab the items first title
+         item = root.find("./channel/item")
+         if item is not None:
+             title = item.find("title").text
+             return title
+     except urllib.error.URLError as e:
+         return f"News fetch erroe (Network: {e.reason}"
+     except ET.ParseError:
+         return "news fetch error: Failed to parse XML feed"
+     except Exception as e:
+         return f"News fetch error: {e}"
+     return "News fetch error: No item found in feed"
+     
+def send_page(message) :
+    # Truncate to safe POCSAG length (approx 75-80 chars)
+    clean msg = message[:78]
+    payload = f"page {RIC} {clean_msg}".encode("utf-8)
+    
+    sock = socket.socket (socket.AF_INET, socket.SOCK_DGRAM)
+    sock.sendto(payload, (PI_STAR_IP, PORT))
+    
+if __name__=="__main__":
+    headline = fetch_latest_news()
+    if headline:
+        send_page(headline)
+        
+        # This code is open source, free to anyone.
+        # Credit: Lee Fogle
+        # Date created: November 2026
+        # Notes: This code was developed around a cheap MMDVM pi star hotspot commonly used for DMR, P25, DAPNET etc.
+        #          To run this, you must have DAPNET inactive on the pi star. Running this with DAPNET active may not function 
+        #           properly and/or may spam other DAPNET users.
+
+        
