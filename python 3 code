@@ -48,6 +48,7 @@ if __name__=="__main__":
         # This code is open source, free to anyone.
         # Credit: Lee Fogle
         # Date created: November 2026
+        # This code is made for alpha-numeric pagers. Similar to the Gold Apllo AP-700 GP pager
         # Notes: This code was developed around a cheap MMDVM pi star hotspot commonly used for DMR, P25, DAPNET etc.
         #        To run this, you must have DAPNET inactive on the pi star. Running this with DAPNET active may not function 
         #        properly and/or may spam other DAPNET users.
