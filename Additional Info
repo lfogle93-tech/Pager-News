@@ -5,7 +5,7 @@ Enter the following bash command:
 To add and set transmission interval, enter the following:
     crontab -e
 Edit the file at the very bottom, and enter :
-    0 * * * * /usr/bin/python3 /home/pi/news_pager.py
+    0 * * * * /usr/bin/python3 /usr/local/bin/news_pager.py
   This will transmit news updates every hour.
 
 To test the transmission to your pager, cd into "~", then execute the following:
