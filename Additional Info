@@ -1,0 +1,13 @@
+After the program is saved in /usr/local/bin, it needs to be made executable.
+Enter the following bash command:
+    chmod +x /usr/local/bin/news_pager.py
+
+To add and set transmission interval, enter the following:
+    crontab -e
+Edit the file at the very bottom, and enter :
+    0 * * * * /usr/bin/python3 /home/pi/news_pager.py
+  This will transmit news updates every hour.
+
+To test the transmission to your pager, cd into "~", then execute the following:
+    RemoteCommand 7642 page 1234567 "Testing"
+  This will send a message to the pager reading "Testing". The 1234567 is to be replaced with your own RIC/Cap code.
